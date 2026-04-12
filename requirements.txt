@@ -1,0 +1,16 @@
+numpy
+pandas
+scikit-learn
+matplotlib
+seaborn
+imbalanced-learn
+joblib
+flask
+flask-cors
+flask-login
+mysql-connector-python
+apscheduler
+requests
+beautifulsoup4
+selenium
+notebook
