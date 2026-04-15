@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraud Analyst Dashboard</title>
+    <!-- Google Fonts for Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="background-effects">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="dashboard-container">
+        
+        <header class="dashboard-header">
+            <div>
+                <h1>Global Fraud Monitoring</h1>
+                <p class="subtitle">Live Real-Time Machine Learning Scoring System</p>
+            </div>
+            
+            <div class="metrics-container">
+                <div class="metric-card">
+                    <span class="metric-label">Trx Scanned</span>
+                    <span class="metric-value indicator-safe" id="total-scanned">0</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Frauds Blocked</span>
+                    <span class="metric-value indicator-fraud" id="total-frauds">0</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="transactions-section">
+            <div class="section-header">
+                <h2>Live Transaction Feed</h2>
+                <div class="live-indicator">
+                    <div class="pulsing-dot"></div>
+                    <span>Monitoring Pipeline Active</span>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table id="transactions-table">
+                    <thead>
+                        <tr>
+                            <th>TRX ID</th>
+                            <th>Time Scanned</th>
+                            <th>Amount</th>
+                            <th>Vector (V1, V2, V3)</th>
+                            <th>Risk Score</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactions-body">
+                        <!-- Rows will be injected here dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

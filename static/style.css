@@ -1,0 +1,299 @@
+:root {
+    --bg-dark: #0f111a;
+    --card-bg: rgba(255, 255, 255, 0.03);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --text-main: #f1f2f6;
+    --text-muted: #a4b0be;
+    
+    --success-color: #2ed573;
+    --success-bg: rgba(46, 213, 115, 0.15);
+    
+    --fraud-color: #ff4757;
+    --fraud-bg: rgba(255, 71, 87, 0.15);
+    --fraud-alert: rgba(255, 71, 87, 0.4);
+    
+    --accent: #5352ed;
+    --gradient-1: #3742fa;
+    --gradient-2: #ff4757;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Background Animated Blobs for Glassmorphism Context */
+.background-effects {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.blob {
+    position: absolute;
+    filter: blur(100px);
+    opacity: 0.4;
+    border-radius: 50%;
+    animation: float 20s infinite alternate;
+}
+
+.blob-1 {
+    width: 400px; height: 400px;
+    background: var(--gradient-1);
+    top: -100px; left: -100px;
+}
+
+.blob-2 {
+    width: 500px; height: 500px;
+    background: var(--gradient-2);
+    bottom: -200px; right: -100px;
+    animation-delay: -5s;
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(100px, 50px) scale(1.2); }
+}
+
+.dashboard-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Header */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3rem;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 1.5rem 2rem;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.dashboard-header h1 {
+    margin: 0 0 0.5rem 0;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    background: linear-gradient(90deg, #fff, #a4b0be);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.metrics-container {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.metric-card {
+    display: flex;
+    flex-direction: column;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+    min-width: 140px;
+}
+
+.metric-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+}
+
+.metric-value {
+    font-size: 2rem;
+    font-weight: 700;
+    font-family: 'Roboto Mono', monospace;
+}
+
+.indicator-safe {
+    color: var(--success-color);
+    text-shadow: 0 0 10px rgba(46, 213, 115, 0.4);
+}
+
+.indicator-fraud {
+    color: var(--fraud-color);
+    text-shadow: 0 0 15px rgba(255, 71, 87, 0.6);
+}
+
+/* Main Section */
+.transactions-section {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.section-header h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.live-indicator {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: var(--success-color);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background: var(--success-bg);
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    border: 1px solid rgba(46, 213, 115, 0.3);
+}
+
+.pulsing-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--success-color);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--success-color);
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(46, 213, 115, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(46, 213, 115, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(46, 213, 115, 0); }
+}
+
+/* Table Design */
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+}
+
+th {
+    text-align: left;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0 1rem 0.5rem 1rem;
+    border-bottom: 2px solid var(--card-border);
+}
+
+td {
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.15);
+    font-size: 0.95rem;
+}
+
+tr td:first-child { border-top-left-radius: 8px; border-bottom-left-radius: 8px; }
+tr td:last-child { border-top-right-radius: 8px; border-bottom-right-radius: 8px; }
+
+tr {
+    transition: all 0.3s ease;
+}
+
+tr:hover td {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Specific Columns Formatting */
+.mono-text {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.9rem;
+}
+
+.amount-text {
+    font-family: 'Roboto Mono', monospace;
+    font-weight: 700;
+}
+
+.params {
+    color: var(--text-muted);
+}
+
+/* Badges */
+.badge {
+    display: inline-block;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.badge-success {
+    background: var(--success-bg);
+    color: var(--success-color);
+    border: 1px solid rgba(46, 213, 115, 0.3);
+}
+
+.badge-error {
+    background: var(--fraud-bg);
+    color: var(--fraud-color);
+    border: 1px solid rgba(255, 71, 87, 0.3);
+    box-shadow: 0 0 10px rgba(255, 71, 87, 0.4);
+}
+
+/* Fraudulent Row Styling */
+.row-fraudulent td {
+    background: rgba(255, 71, 87, 0.08);
+}
+
+.row-fraudulent td {
+    border-top: 1px solid var(--fraud-alert);
+    border-bottom: 1px solid var(--fraud-alert);
+}
+.row-fraudulent td:first-child { border-left: 1px solid var(--fraud-alert); }
+.row-fraudulent td:last-child { border-right: 1px solid var(--fraud-alert); }
+
+/* Animation for new incoming rows */
+.new-row-animation {
+    animation: slideIn 0.5s ease-out forwards;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+        background: rgba(255, 255, 255, 0.1);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
